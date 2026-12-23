@@ -1,0 +1,42 @@
+{
+  "profile_name": "epon_dynamic",
+  "capabilities": {
+    "dpoe": true,
+    "transceiver_stats": true,
+    "olt_info": true
+  },
+  "clear_stats": {
+    "packet_tolerance": 0,
+    "byte_tolerance": 0
+  },
+  "oam_log_mask_baseline": 0,
+  "reset_recovery": {
+    "settle_seconds": 5,
+    "timeout_seconds": 120,
+    "poll_interval_seconds": 5
+  },
+  "epon_hal_set_oam_log_mask": {
+    "columns": ["oam_log_mask", "initialized"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"oam_log_mask": 1, "initialized": 1}},
+        {"Case_ID": 2, "parameters": {"oam_log_mask": 2, "initialized": 1}},
+        {"Case_ID": 3, "parameters": {"oam_log_mask": 4, "initialized": 1}},
+        {"Case_ID": 4, "parameters": {"oam_log_mask": 8, "initialized": 1}},
+        {"Case_ID": 5, "parameters": {"oam_log_mask": 16, "initialized": 1}},
+        {"Case_ID": 6, "parameters": {"oam_log_mask": 32, "initialized": 1}},
+        {"Case_ID": 7, "parameters": {"oam_log_mask": 64, "initialized": 1}},
+        {"Case_ID": 8, "parameters": {"oam_log_mask": 19, "initialized": 1}},
+        {"Case_ID": 9, "parameters": {"oam_log_mask": 4294967295, "initialized": 1}},
+        {"Case_ID": 10, "parameters": {"oam_log_mask": 0, "initialized": 1}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"oam_log_mask": 4294967295, "initialized": 0}}
+      ],
+      "expected_status": -2
+    }
+  }
+}
